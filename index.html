@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NENE ai</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Home Screen -->
+        <section id="home-screen" class="active-screen">
+            <header class="neon-header">
+                <h1 class="neon-text flicker">NENE ai</h1>
+                <p>Advanced Vision Intelligence</p>
+            </header>
+
+            <div class="grid-menu">
+                <button class="neon-card" onclick="openCamera('food')">
+                    <div class="icon">🍔</div>
+                    <h3>Food Camera</h3>
+                </button>
+                <button class="neon-card" onclick="openCamera('product')">
+                    <div class="icon">🎁</div>
+                    <h3>Product Camera</h3>
+                </button>
+                <button class="neon-card" onclick="openCamera('animal')">
+                    <div class="icon">🌿</div>
+                    <h3>Flora & Fauna</h3>
+                </button>
+                <button class="neon-card" onclick="openCamera('knowledge')">
+                    <div class="icon">🧠</div>
+                    <h3>Knowledge</h3>
+                </button>
+                <button class="neon-card" onclick="openCamera('phenomenon')">
+                    <div class="icon">☄️</div>
+                    <h3>Phenomenon</h3>
+                </button>
+            </div>
+        </section>
+
+        <!-- Camera Screen -->
+        <section id="camera-screen" class="hidden">
+            <div class="camera-overlay">
+                <div class="top-bar">
+                    <button class="back-btn" onclick="goHome()">← Back</button>
+                    <span id="camera-mode-label" class="neon-text-small">MODE: FOOD</span>
+                </div>
+
+                <video id="camera-feed" autoplay playsinline muted></video>
+                <canvas id="camera-sensor" style="display:none;"></canvas>
+
+                <div class="scanner-ui">
+                    <div class="scan-line"></div>
+                    <div class="corner tl"></div>
+                    <div class="corner tr"></div>
+                    <div class="corner bl"></div>
+                    <div class="corner br"></div>
+                </div>
+
+                <div class="controls">
+                    <button id="capture-btn" onclick="captureAndAnalyze()">
+                        <div class="inner-circle"></div>
+                    </button>
+                </div>
+
+                <!-- Analysis Result Modal -->
+                <div id="result-modal" class="hidden">
+                    <div class="result-content neon-border">
+                        <h2 class="neon-text">Analysis Complete</h2>
+                        <div id="analysis-text">Processing...</div>
+                        <button class="close-btn" onclick="closeResults()">Close</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
